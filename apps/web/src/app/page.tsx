@@ -17,7 +17,6 @@ import { AppLogo } from '@/components/layout/app-logo';
 import { MobileShell } from '@/components/layout/mobile-shell';
 import { PwaLandingOverlay } from '@/components/pwa/pwa-landing-overlay';
 import { Button } from '@/components/ui/button';
-import { ScrollLink } from '@/components/ui/scroll-link';
 import { getCurrentUser } from '@/lib/auth/session';
 
 // One label per intent: every route to the login uses this exact string.
@@ -116,7 +115,7 @@ export default async function LandingPage() {
                   </Link>
                 </Button>
                 <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
-                  <ScrollLink targetId="how-it-works">How It Works</ScrollLink>
+                  <Link href="/demo">Try sample rides</Link>
                 </Button>
               </div>
             </div>

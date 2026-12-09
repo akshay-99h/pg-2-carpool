@@ -113,14 +113,43 @@ function createEditDraft(trip: Trip): EditTripDraft {
   };
 }
 
+const weekdays = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+
+function sampleTrips(requested: readonly string[]): Trip[] {
+  const routes = [
+    { toLocation: 'Noida Sector 62', route: 'Gaur City → Fortis Hospital', hour: 8, minute: 10, seatsAvailable: 3, seatsBooked: 1 },
+    { toLocation: 'Botanical Garden Metro', route: 'Noida Extension → Sector 37', hour: 9, minute: 5, seatsAvailable: 2, seatsBooked: 0 },
+    { toLocation: 'Noida Sector 18', route: 'Noida Link Road → Atta Market', hour: 10, minute: 0, seatsAvailable: 2, seatsBooked: 2 },
+  ];
+
+  return routes.map(({ hour, minute, ...route }, index) => {
+    const id = `demo-trip-${index + 1}`;
+    const departAt = new Date();
+    departAt.setHours(hour, minute, 0, 0);
+    return {
+      ...route,
+      id,
+      tripType: 'DAILY',
+      repeatDays: ['MON', 'TUE', 'WED', 'THU', 'FRI'],
+      fromLocation: 'Panchsheel Greens 2',
+      departAt: departAt.toISOString(),
+      driver: { id: `sample-driver-${index + 1}`, profile: { name: `Sample driver ${index + 1}`, towerFlat: 'PG2 demo' } },
+      requests: requested.includes(id) ? [{ id, status: 'PENDING' }] : [],
+    };
+  });
+}
+
 export function TripFeed({
   currentUserId,
   currentUserRole,
+  demo = false,
 }: {
   currentUserId: string;
   currentUserRole: 'USER' | 'ADMIN';
+  demo?: boolean;
 }) {
   const [query, setQuery] = useState('');
+  const [demoRequests, setDemoRequests] = useState<string[]>([]);
   const [activeQuery, setActiveQuery] = useState('');
   const [page, setPage] = useState(1);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -145,6 +174,22 @@ export function TripFeed({
       setError('');
 
       try {
+        if (demo) {
+          const search = activeQuery.toLowerCase();
+          const pickup = fromLocation.trim().toLowerCase();
+          const matching = sampleTrips(demoRequests).filter((trip) => {
+            const departure = new Date(trip.departAt);
+            const selectedDay = travelDate ? weekdays[new Date(`${travelDate}T12:00:00`).getDay()] : undefined;
+            return [trip.toLocation, trip.route, trip.fromLocation].some((value) => value.toLowerCase().includes(search))
+              && trip.fromLocation.toLowerCase().includes(pickup)
+              && (!travelDate || (selectedDay !== undefined && trip.repeatDays.includes(selectedDay)))
+              && (!travelTime || toTimeInputValue(departure) >= travelTime);
+          });
+          setTrips(matching);
+          setPagination(null);
+          return;
+        }
+
         const params = new URLSearchParams();
         const effectiveTravelDate =
           travelTime && !travelDate ? toDateInputValue(new Date()) : travelDate;
@@ -174,7 +219,7 @@ export function TripFeed({
         setLoading(false);
       }
     },
-    [activeQuery, fromLocation, travelDate, travelTime]
+    [activeQuery, demo, demoRequests, fromLocation, travelDate, travelTime]
   );
 
   useEffect(() => {
@@ -208,6 +253,10 @@ export function TripFeed({
   }, [trips]);
 
   const requestSeat = async (tripId: string) => {
+    if (demo) {
+      setDemoRequests((current) => current.includes(tripId) ? current : [...current, tripId]);
+      return;
+    }
     setLoading(true);
     try {
       await apiFetch(`/api/trips/${tripId}/request`, { method: 'POST' });
@@ -251,6 +300,10 @@ export function TripFeed({
   };
 
   const revokeBooking = async (requestId: string) => {
+    if (demo) {
+      setDemoRequests((current) => current.filter((id) => id !== requestId));
+      return;
+    }
     if (!window.confirm('Revoke this booking request?')) {
       return;
     }
@@ -401,6 +454,7 @@ export function TripFeed({
             type="button"
             variant="outline"
             aria-expanded={filtersOpen}
+            aria-label="Filters"
             onClick={() => setFiltersOpen((current) => !current)}
             className="shrink-0 px-3.5"
           >
@@ -506,11 +560,11 @@ export function TripFeed({
         </Card>
       ) : null}
 
-      <div className="grid gap-3 xl:grid-cols-2">
+      <div className={cn('grid gap-3', demo ? 'lg:grid-cols-2' : 'xl:grid-cols-2')}>
         {trips.map((trip) => {
           const isDriver = trip.driver.id === currentUserId;
-          const canEditTrip = isDriver || currentUserRole === 'ADMIN';
-          const canDeleteTrip = isDriver || currentUserRole === 'ADMIN';
+          const canEditTrip = !demo && (isDriver || currentUserRole === 'ADMIN');
+          const canDeleteTrip = !demo && (isDriver || currentUserRole === 'ADMIN');
           const request = trip.requests[0];
           const seatsLeft = Math.max(0, trip.seatsAvailable - trip.seatsBooked);
 
@@ -823,7 +877,7 @@ export function TripFeed({
                         }
                         className={cn('w-fit')}
                       >
-                        Booking {request.status}
+                        {demo ? 'Sample request pending' : `Booking ${request.status}`}
                       </Badge>
                       <Button
                         type="button"
@@ -832,7 +886,7 @@ export function TripFeed({
                         onClick={() => revokeBooking(request.id)}
                         disabled={revokingRequestId === request.id}
                       >
-                        {revokingRequestId === request.id ? 'Revoking...' : 'Revoke booking'}
+                        {revokingRequestId === request.id ? 'Revoking...' : demo ? 'Revoke request' : 'Revoke booking'}
                       </Button>
                     </>
                   ) : (
@@ -841,7 +895,7 @@ export function TripFeed({
                       disabled={seatsLeft <= 0}
                       className="flex-1"
                     >
-                      {seatsLeft <= 0 ? 'No seats left' : 'Book this ride'}
+                      {seatsLeft <= 0 ? 'No seats left' : demo ? 'Request sample seat' : 'Book this ride'}
                     </Button>
                   )}
 

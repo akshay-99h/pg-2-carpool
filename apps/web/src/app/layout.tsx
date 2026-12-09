@@ -1,6 +1,5 @@
 import { Analytics } from '@vercel/analytics/next';
 import type { Metadata, Viewport } from 'next';
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import Script from 'next/script';
 import type { ReactNode } from 'react';
 
@@ -11,25 +10,26 @@ import { OfflineIndicator } from '@/components/pwa/offline-indicator';
 
 import './globals.css';
 
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-poppins',
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-merriweather',
-});
+const siteOrigin = "https://carpool.akxost.com";
+const siteDescription = "Find shared commutes from Panchsheel Greens 2. Approved residents can post rides, request seats, and check local route charges.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteOrigin),
+  alternates: { canonical: '/' },
+  openGraph: {
+    title: 'Car Pool PG2 | Shared rides for verified residents',
+    description: siteDescription,
+    siteName: 'Car Pool PG2',
+    url: '/',
+    type: 'website',
+    images: [{ url: '/branding/pwa-carousel/pg2-aerial.jpg', alt: 'Panchsheel Greens 2 residential towers' }],
+  },
+  twitter: { card: 'summary_large_image' },
   title: {
     default: 'Car Pool Panchsheel Greens 2',
     template: '%s | Car Pool PG2',
   },
-  description:
-    'Resident-first carpool platform for Panchsheel Greens II with secure approvals, trip matching, and PWA support.',
+  description: siteDescription,
   manifest: '/manifest.webmanifest',
   icons: {
     icon: [
@@ -64,7 +64,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${plusJakartaSans.variable} bg-background font-body text-foreground antialiased`}
+        className="bg-background font-body text-foreground antialiased"
       >
         <a
           href="#main-content"
@@ -74,7 +74,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <QueryProvider>{children}</QueryProvider>
         <ToastProvider />
-        <Analytics />
+        {process.env.VERCEL_ENV === "production" && <Analytics />}
         <OfflineIndicator />
         <PwaUpdateBanner />
         <Script id="sw-register" strategy="afterInteractive">
