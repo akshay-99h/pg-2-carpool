@@ -119,8 +119,9 @@ export async function GET(request: Request) {
       where,
       include: {
         driver: {
-          include: {
-            profile: true,
+          select: {
+            id: true,
+            profile: { select: { name: true, towerFlat: true } },
           },
         },
         repeatDays: {
@@ -129,9 +130,8 @@ export async function GET(request: Request) {
           },
         },
         requests: {
-          where: {
-            riderId: user.id,
-          },
+          where: { riderId: user.id },
+          select: { id: true, status: true },
         },
       },
       orderBy: {
@@ -154,7 +154,7 @@ export async function GET(request: Request) {
       total,
       totalPages: Math.max(1, Math.ceil(total / pageSize)),
     },
-  });
+  }, { headers: { 'Cache-Control': 'private, no-store' } });
 }
 
 export async function POST(request: Request) {

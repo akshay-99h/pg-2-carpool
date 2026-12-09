@@ -1,7 +1,7 @@
 import type { Weekday } from '@prisma/client';
 import { NextResponse } from 'next/server';
 
-import { getCurrentUser, unauthorized } from '@/lib/auth/session';
+import { forbidden, getCurrentUser, unauthorized } from '@/lib/auth/session';
 import { db } from '@/lib/db';
 
 const allowedDays = new Set(['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN']);
@@ -10,6 +10,9 @@ export async function GET(request: Request) {
   const user = await getCurrentUser();
   if (!user) {
     return unauthorized();
+  }
+  if (user.approvalStatus !== 'APPROVED') {
+    return forbidden('Account approval pending');
   }
 
   const { searchParams } = new URL(request.url);
@@ -75,5 +78,5 @@ export async function GET(request: Request) {
           : null,
       },
     })),
-  });
+  }, { headers: { 'Cache-Control': 'private, no-store' } });
 }
