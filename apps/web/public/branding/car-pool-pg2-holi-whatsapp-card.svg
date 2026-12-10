@@ -1,0 +1,125 @@
+<svg width="1080" height="1350" viewBox="0 0 1080 1350" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="106" y1="72" x2="962" y2="1288" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF7DA"/>
+      <stop offset="0.42" stop-color="#FFF2E8"/>
+      <stop offset="1" stop-color="#F3FFF5"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="160" y1="188" x2="904" y2="1148" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF8"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="brand" x1="184" y1="188" x2="892" y2="1126" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#47B363"/>
+      <stop offset="1" stop-color="#2C8E48"/>
+    </linearGradient>
+    <linearGradient id="topBadge" x1="341" y1="108" x2="739" y2="168" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF8D57"/>
+      <stop offset="1" stop-color="#FF5D73"/>
+    </linearGradient>
+    <filter id="shadow" x="132" y="148" width="816" height="1034" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="22"/>
+      <feGaussianBlur stdDeviation="24"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.122 0 0 0 0 0.216 0 0 0 0 0.161 0 0 0 0.14 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_2"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_2" result="shape"/>
+    </filter>
+    <filter id="softShadow" x="210" y="585" width="660" height="180" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="16"/>
+      <feGaussianBlur stdDeviation="16"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.12549 0 0 0 0 0.239216 0 0 0 0 0.160784 0 0 0 0.18 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_2"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_2" result="shape"/>
+    </filter>
+    <filter id="powderBlur" x="-72" y="-72" width="1224" height="1494" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+      <feGaussianBlur stdDeviation="8" result="effect1_foregroundBlur_1_2"/>
+    </filter>
+  </defs>
+
+  <rect width="1080" height="1350" rx="44" fill="url(#bg)"/>
+
+  <g filter="url(#powderBlur)" opacity="0.95">
+    <circle cx="124" cy="184" r="96" fill="#FF7F6A" fill-opacity="0.42"/>
+    <circle cx="950" cy="222" r="118" fill="#48C1FF" fill-opacity="0.28"/>
+    <circle cx="872" cy="1128" r="132" fill="#80D15C" fill-opacity="0.25"/>
+    <circle cx="142" cy="1094" r="120" fill="#FFCB45" fill-opacity="0.35"/>
+    <circle cx="520" cy="80" r="88" fill="#FF5D73" fill-opacity="0.18"/>
+    <circle cx="980" cy="686" r="70" fill="#975BFF" fill-opacity="0.18"/>
+    <circle cx="144" cy="676" r="74" fill="#12C7B1" fill-opacity="0.18"/>
+  </g>
+
+  <g opacity="0.9">
+    <path d="M110 286C148 230 204 194 278 176" stroke="#FF9153" stroke-width="18" stroke-linecap="round"/>
+    <path d="M790 156C852 176 908 220 952 284" stroke="#40B2FF" stroke-width="18" stroke-linecap="round"/>
+    <path d="M188 1166C278 1136 370 1130 462 1148" stroke="#FFBF2F" stroke-width="18" stroke-linecap="round"/>
+    <path d="M632 1154C744 1124 844 1134 932 1184" stroke="#54C26A" stroke-width="18" stroke-linecap="round"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="156" y="172" width="768" height="986" rx="42" fill="url(#panel)"/>
+  </g>
+
+  <rect x="338" y="102" width="404" height="74" rx="37" fill="url(#topBadge)"/>
+  <text x="540" y="149" text-anchor="middle" font-family="Avenir Next, Poppins, Montserrat, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="0.04em" fill="#FFF9F2">HAPPY HOLI</text>
+
+  <g transform="translate(442 214)">
+    <rect width="196" height="196" rx="58" fill="#F5FBF6"/>
+    <circle cx="100" cy="100" r="66" stroke="url(#brand)" stroke-width="10"/>
+    <path d="M78 132V74H108C123.464 74 136 86.536 136 102C136 117.464 123.464 130 108 130H96" stroke="#2F9E44" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M36 110C45.96 108.76 53.22 103.57 56.75 94.44C48.04 93.4 41.82 86.56 41.2 77.84C33.32 83.64 29.59 90.9 29.8 100.84C30.01 104.36 31.66 107.88 36 110Z" fill="#5AC672"/>
+    <path d="M31.84 126.62C39.31 127.87 45.96 125.38 50.95 118.94C45.54 116.24 42.43 110.44 42.64 104.45C35.58 107.15 31.63 112.35 30.59 119.62C30.17 122.32 30.59 124.61 31.84 126.62Z" fill="#46B462"/>
+    <path d="M131.51 63.03C139.19 64.69 144.59 68.63 148.33 74.85" stroke="#812130" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <text x="540" y="466" text-anchor="middle" font-family="Avenir Next, Poppins, Montserrat, Arial, sans-serif" font-size="68" font-weight="800" fill="#13351F">Car Pool PG2</text>
+  <text x="540" y="520" text-anchor="middle" font-family="Avenir Next, Poppins, Montserrat, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="0.08em" fill="#2F9E44">WEBSITE NOW LIVE</text>
+  <text x="540" y="580" text-anchor="middle" font-family="Avenir Next, Poppins, Montserrat, Arial, sans-serif" font-size="28" font-weight="500" fill="#516158">Register, verify your PG2 address, and start sharing rides.</text>
+
+  <g filter="url(#softShadow)">
+    <rect x="242" y="602" width="596" height="116" rx="34" fill="url(#brand)"/>
+  </g>
+  <text x="540" y="649" text-anchor="middle" font-family="Avenir Next, Poppins, Montserrat, Arial, sans-serif" font-size="30" font-weight="700" fill="#EFFFF2">Quick Start</text>
+  <text x="540" y="690" text-anchor="middle" font-family="Avenir Next, Poppins, Montserrat, Arial, sans-serif" font-size="26" font-weight="500" fill="#F3FFF5">4 simple steps to get approved and start carpooling</text>
+
+  <g transform="translate(220 764)">
+    <rect width="640" height="92" rx="28" fill="#F6FBF7"/>
+    <circle cx="46" cy="46" r="26" fill="#2F9E44"/>
+    <text x="46" y="55" text-anchor="middle" font-family="Avenir Next, Poppins, Montserrat, Arial, sans-serif" font-size="26" font-weight="800" fill="#FFFFFF">1</text>
+    <text x="92" y="42" font-family="Avenir Next, Poppins, Montserrat, Arial, sans-serif" font-size="28" font-weight="700" fill="#193A24">Register with your email</text>
+    <text x="92" y="72" font-family="Avenir Next, Poppins, Montserrat, Arial, sans-serif" font-size="22" font-weight="500" fill="#58685F">Use your email ID and enter the OTP sent to your inbox.</text>
+  </g>
+
+  <g transform="translate(220 876)">
+    <rect width="640" height="92" rx="28" fill="#FFF7EE"/>
+    <circle cx="46" cy="46" r="26" fill="#FF8C4C"/>
+    <text x="46" y="55" text-anchor="middle" font-family="Avenir Next, Poppins, Montserrat, Arial, sans-serif" font-size="26" font-weight="800" fill="#FFFFFF">2</text>
+    <text x="92" y="42" font-family="Avenir Next, Poppins, Montserrat, Arial, sans-serif" font-size="28" font-weight="700" fill="#193A24">Upload one address proof</text>
+    <text x="92" y="72" font-family="Avenir Next, Poppins, Montserrat, Arial, sans-serif" font-size="22" font-weight="500" fill="#58685F">Choose any one document from the approved list for PG2 verification.</text>
+  </g>
+
+  <g transform="translate(220 988)">
+    <rect width="640" height="92" rx="28" fill="#F1F8FF"/>
+    <circle cx="46" cy="46" r="26" fill="#2C82E3"/>
+    <text x="46" y="55" text-anchor="middle" font-family="Avenir Next, Poppins, Montserrat, Arial, sans-serif" font-size="26" font-weight="800" fill="#FFFFFF">3</text>
+    <text x="92" y="42" font-family="Avenir Next, Poppins, Montserrat, Arial, sans-serif" font-size="28" font-weight="700" fill="#193A24">Wait for admin approval</text>
+    <text x="92" y="72" font-family="Avenir Next, Poppins, Montserrat, Arial, sans-serif" font-size="22" font-weight="500" fill="#58685F">Your document will be reviewed before ride access is enabled.</text>
+  </g>
+
+  <g transform="translate(220 1100)">
+    <rect width="640" height="92" rx="28" fill="#F7F3FF"/>
+    <circle cx="46" cy="46" r="26" fill="#7A49E0"/>
+    <text x="46" y="55" text-anchor="middle" font-family="Avenir Next, Poppins, Montserrat, Arial, sans-serif" font-size="26" font-weight="800" fill="#FFFFFF">4</text>
+    <text x="92" y="42" font-family="Avenir Next, Poppins, Montserrat, Arial, sans-serif" font-size="28" font-weight="700" fill="#193A24">View, post, and request rides</text>
+    <text x="92" y="72" font-family="Avenir Next, Poppins, Montserrat, Arial, sans-serif" font-size="22" font-weight="500" fill="#58685F">Start using the platform once your account is approved.</text>
+  </g>
+
+  <text x="540" y="1260" text-anchor="middle" font-family="Avenir Next, Poppins, Montserrat, Arial, sans-serif" font-size="34" font-weight="700" fill="#2F9E44">Stay Blessed • Stay Connected</text>
+</svg>
