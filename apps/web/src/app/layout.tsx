@@ -7,14 +7,14 @@ import { QueryProvider } from '@/components/providers/query-provider';
 import { ToastProvider } from '@/components/providers/toast-provider';
 import { PwaUpdateBanner } from '@/components/pwa-update-banner';
 import { OfflineIndicator } from '@/components/pwa/offline-indicator';
+import { PUBLIC_SITE_URL } from '@/lib/constants';
 
 import './globals.css';
 
-const siteOrigin = "https://carpool.akxost.com";
 const siteDescription = "Find shared commutes from Panchsheel Greens 2. Approved residents can post rides, request seats, and check local route charges.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteOrigin),
+  metadataBase: new URL(PUBLIC_SITE_URL),
   alternates: { canonical: '/' },
   openGraph: {
     title: 'Car Pool PG2 | Shared rides for verified residents',
