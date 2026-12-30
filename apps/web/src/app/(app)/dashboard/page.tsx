@@ -53,13 +53,13 @@ export default async function DashboardHomePage() {
       label: 'Pool Requests',
       value: openPoolRequests,
       icon: UserRoundSearch,
-      chipClass: 'bg-sky-100 text-sky-700',
+      chipClass: 'bg-primary/10 text-primary',
     },
     {
       label: 'My Trips',
       value: myTripCount,
       icon: Clock4,
-      chipClass: 'bg-amber-100 text-amber-700',
+      chipClass: 'bg-primary/10 text-primary',
     },
   ];
 
@@ -100,16 +100,16 @@ export default async function DashboardHomePage() {
             <Link
               key={item.href}
               href={item.href}
-              className="group flex items-center gap-3 rounded-2xl border border-primary/20 bg-primary/[0.06] p-4 transition hover:border-primary/40 hover:bg-primary/10"
+              className="road-sign group flex items-center gap-4 p-5 transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40"
             >
-              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[hsl(var(--lane))] text-foreground">
                 <Icon className="h-5 w-5" aria-hidden />
               </span>
               <span className="min-w-0">
-                <span className="block text-base font-semibold leading-tight text-foreground">
+                <span className="block text-xl font-bold leading-tight text-white">
                   {item.label}
                 </span>
-                <span className="mt-0.5 block text-xs text-muted-foreground">{item.detail}</span>
+                <span className="mt-1 block text-sm text-white/90">{item.detail}</span>
               </span>
             </Link>
           );
@@ -123,12 +123,12 @@ export default async function DashboardHomePage() {
             <Link
               key={item.href}
               href={item.href}
-              className="surface-inset group flex min-h-[3.5rem] items-center gap-2.5 rounded-xl p-3 transition hover:border-primary/35 hover:bg-white"
+              className="surface-card group flex min-h-[3.5rem] items-center gap-2.5 rounded-xl p-3 transition hover:border-primary/35 hover:bg-white"
             >
               <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-white">
                 <Icon className="h-4 w-4" aria-hidden />
               </span>
-              <span className="text-sm font-medium leading-tight text-foreground">
+              <span className="text-sm font-semibold leading-tight text-foreground">
                 {item.label}
               </span>
             </Link>
@@ -152,12 +152,10 @@ export default async function DashboardHomePage() {
                 >
                   <Icon className="h-3.5 w-3.5" aria-hidden />
                 </span>
-                <span className="text-lg font-semibold leading-none tracking-tight">
+                <span className="text-2xl font-extrabold leading-none tabular-nums">
                   {item.value}
                 </span>
-                <span className="text-[0.68rem] leading-tight text-muted-foreground">
-                  {item.label}
-                </span>
+                <span className="text-xs leading-tight text-muted-foreground">{item.label}</span>
               </div>
             );
           })}

@@ -8,7 +8,12 @@ import { SESSION_COOKIE } from '@/lib/constants';
 import { db } from '@/lib/db';
 import { env } from '@/lib/env';
 
-const secret = new TextEncoder().encode(env.authSecret);
+function signingKey() {
+  if (process.env.NODE_ENV === 'production' && env.authSecret.length < 32) {
+    throw new Error('AUTH_SECRET must be at least 32 characters in production.');
+  }
+  return new TextEncoder().encode(env.authSecret);
+}
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7;
 
 type SessionPayload = {
@@ -20,12 +25,12 @@ export async function signSession(payload: SessionPayload) {
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setExpirationTime('7d')
-    .sign(secret);
+    .sign(signingKey());
 }
 
 export async function verifySession(token: string): Promise<SessionPayload | null> {
   try {
-    const { payload } = await jwtVerify(token, secret);
+    const { payload } = await jwtVerify(token, signingKey(), { algorithms: ["HS256"] });
     if (typeof payload.userId !== 'string') {
       return null;
     }

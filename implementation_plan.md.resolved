@@ -1,0 +1,124 @@
+# UI/UX Overhaul — Car Pool PG2
+
+A full redesign of all three surfaces (desktop web, mobile browser, mobile PWA) with a focus on premium feel, tight design consistency, and fixing the active-state navigation bug.
+
+## Design Direction
+
+| Aspect | Current | New |
+|---|---|---|
+| Typography | System fonts (Avenir Next fallbacks) | **Inter** (body) + **Plus Jakarta Sans** (headings) via Google Fonts |
+| Color | Earthy greens, warm beiges, noisy gradients | Flat, crisp dark-green primary (`hsl(152 55% 28%)`), white surfaces, subtle cool-grey neutrals |
+| Surfaces | Dozens of one-off gradient utility classes | Unified token set: `surface-card`, `surface-raised`, `surface-inset` |
+| Spacing | Inconsistent padding across cards | Standardised card padding, consistent 4px grid |
+| Navigation | Active state uses `startsWith` — Home (/dashboard) matches every sub-page | **Exact-match** for Home, `startsWith` for all others |
+| Buttons | Square-ish, no feedback animations | Pill-style primary, icon + label combos, hover/active micro-animations |
+| Mobile bottom nav | Tiny 10px labels, thin border top separator | Floating pill nav with icon-only tabs + active indicator dot |
+| Status badges | Flat coloured chips | Outlined, refined status badges |
+| Cards | Heavy gradient fills | Clean white card with a single pixel border + a very subtle box-shadow |
+| Admin nav | Grid of bordered boxes | Tab-style underline pills |
+
+---
+
+## Proposed Changes
+
+### 1. Design Tokens & Global CSS
+
+#### [MODIFY] [globals.css](file:///Users/akshay/Documents/GitHub/carpool-pg2/apps/web/src/app/globals.css)
+- Import **Inter** + **Plus Jakarta Sans** via Google Fonts (next/font)
+- Crystallise the CSS variable palette: remove `--secondary` from active component use (secondary is too pink for a transport app), define `--surface-raised`, `--surface-inset`
+- Replace the noisy radial-gradient body background with a clean `hsl(210 20% 98%)` light grey
+- Rewrite utility layers: `surface-card`, `surface-raised`, `surface-inset`, `nav-item`, `nav-item-active`, `status-chip`
+
+---
+
+### 2. Layout Components
+
+#### [MODIFY] [app-logo.tsx](file:///Users/akshay/Documents/GitHub/carpool-pg2/apps/web/src/components/layout/app-logo.tsx)
+- Badge-style wordmark: logo image + "Car Pool · PG2" (tighter, more modern)
+
+#### [MODIFY] [mobile-shell.tsx](file:///Users/akshay/Documents/GitHub/carpool-pg2/apps/web/src/components/layout/mobile-shell.tsx)
+- Reduce horizontal padding on small screens (`px-4`)
+
+#### [MODIFY] [desktop-nav-rail.tsx](file:///Users/akshay/Documents/GitHub/carpool-pg2/apps/web/src/components/layout/desktop-nav-rail.tsx)
+- **Fix active-state bug**: change Home's active check to `pathname === '/dashboard'` (exact) while others use `startsWith`
+- Redesign: remove "Navigate" label, use a tighter icon+label list with a left-border accent for the active item, no background fill
+
+#### [MODIFY] [bottom-nav.tsx](file:///Users/akshay/Documents/GitHub/carpool-pg2/apps/web/src/components/layout/bottom-nav.tsx)
+- **Fix active-state bug**: same exact-match fix for Home item
+- Redesign: floating pill container (rounded-2xl, shadow, backdrop-blur), larger icons (h-5 w-5), labels hidden on very small screens, active item gets a solid primary background pill
+
+#### [MODIFY] [admin-nav.tsx](file:///Users/akshay/Documents/GitHub/carpool-pg2/apps/web/src/components/layout/admin-nav.tsx)
+- Fix active check for `/admin` Overview (exact match, not `startsWith`)
+- Redesign: horizontal underline-tabs style
+
+---
+
+### 3. UI Primitives
+
+#### [MODIFY] [button.tsx](file:///Users/akshay/Documents/GitHub/carpool-pg2/apps/web/src/components/ui/button.tsx)
+- Rounded-full pill primary button, add `active:scale-[0.97]` transition
+- `outline` variant gets a primary-tint border on hover
+
+#### [MODIFY] [card.tsx](file:///Users/akshay/Documents/GitHub/carpool-pg2/apps/web/src/components/ui/card.tsx)
+- Switch from `card-surface` class to simple `bg-white border border-border/60 rounded-2xl shadow-sm` — cleaner, no gradient
+
+#### [MODIFY] [badge.tsx](file:///Users/akshay/Documents/GitHub/carpool-pg2/apps/web/src/components/ui/badge.tsx)
+- Refine all badge variants for legibility; add `dot` size variant (tiny indicator)
+
+#### [MODIFY] [input.tsx](file:///Users/akshay/Documents/GitHub/carpool-pg2/apps/web/src/components/ui/input.tsx)
+- Softer border, `focus-visible:ring-primary/30`, slightly taller (h-12 on desktop)
+
+---
+
+### 4. Dashboard Layout Header
+
+#### [MODIFY] [layout.tsx](file:///Users/akshay/Documents/GitHub/carpool-pg2/apps/web/src/app/(app)/dashboard/layout.tsx)
+- Sticky top header with a cleaner flex layout: Logo left, user info center, action pills right
+- Remove the double divider row — merge user name + tower into one clean compact header bar
+- On mobile: slim single-row header (Logo + hamburger-less right pill group)
+
+---
+
+### 5. Dashboard Pages
+
+#### [MODIFY] [page.tsx (dashboard home)](file:///Users/akshay/Documents/GitHub/carpool-pg2/apps/web/src/app/(app)/dashboard/page.tsx)
+- Stats row with coloured icon chips instead of plain tiles
+- Quick Actions section as a 2-col icon-grid instead of text-list buttons
+
+#### [MODIFY] [trip-feed.tsx (Trips page)](file:///Users/akshay/Documents/GitHub/carpool-pg2/apps/web/src/components/trips/trip-feed.tsx)
+- Replace the literal inline CSS hero banner with a structured, clean search panel
+- Trip cards: timeline-style from/to layout with dots-and-line metadata strip, clear seats chip
+
+---
+
+### 6. Auth / Login Screens
+
+#### [MODIFY] [login-form.tsx](file:///Users/akshay/Documents/GitHub/carpool-pg2/apps/web/src/components/forms/login-form.tsx)
+- Tighter, more refined card — premium feel matching the new design language
+
+#### [MODIFY] [pwa-adaptive-login.tsx](file:///Users/akshay/Documents/GitHub/carpool-pg2/apps/web/src/components/pwa/pwa-adaptive-login.tsx)
+- New hero section gradient colours aligned to the new palette
+
+---
+
+## Verification Plan
+
+### Build Check (Automated)
+```bash
+cd /Users/akshay/Documents/GitHub/carpool-pg2/apps/web
+npx next build
+```
+> Must complete with **Exit code: 0** and zero TypeScript errors.
+
+### Dev Server Visual Check (Manual)
+```bash
+cd /Users/akshay/Documents/GitHub/carpool-pg2/apps/web
+npm run dev
+```
+Open `http://localhost:3000` and verify:
+1. **Login page** (`/login`) — looks premium, T&C links are visible and clickable
+2. **Dashboard home** (`/dashboard`) — Header, nav rail (desktop), stats, quick actions all styled correctly; Home item in nav is **only** active on `/dashboard`
+3. **Trips page** (`/dashboard/trips`) — Trip cards, search panel look polished; Home item in nav is **not** active here
+4. **More page** (`/dashboard/more`) — Grid of links, no regressions
+5. **Mobile browser** — resize to 375px; bottom nav floats, active state works correctly, items readable
+6. **Admin portal** (`/admin`) — Admin nav tabs look correct; Overview only active on exact `/admin` path

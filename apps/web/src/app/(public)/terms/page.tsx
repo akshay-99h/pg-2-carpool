@@ -6,7 +6,12 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Terms and Conditions',
+  description: 'Read the Car Pool PG2 resident rideshare terms and participation rules.',
+  alternates: { canonical: '/terms' },
+  openGraph: { url: '/terms' },
 };
+
+export const dynamic = 'force-dynamic';
 
 export default async function PublicTermsPage() {
   const terms = await db.termsDocument.findFirst({

@@ -20,7 +20,7 @@ export function AppLogo({
     <Link
       href={href}
       className={cn(
-        'inline-flex items-center gap-2 rounded-full border border-border/80 bg-white px-2.5 py-1.5 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50',
+        'inline-flex items-center gap-2 rounded-xl border border-border bg-white px-2.5 py-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50',
         className
       )}
     >
@@ -38,12 +38,10 @@ export function AppLogo({
       <div className="leading-none">
         <p className="font-heading text-sm font-semibold tracking-tight md:text-base">
           <span className="text-primary">Car Pool</span>{' '}
-          <span className="text-foreground/70">· PG2</span>
+          <span className="text-foreground/70">PG2</span>
         </p>
         {compact ? null : (
-          <p className="mt-1 text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-            Resident Commute Network
-          </p>
+          <p className="mt-1 text-xs text-muted-foreground">Resident commute network</p>
         )}
       </div>
     </Link>

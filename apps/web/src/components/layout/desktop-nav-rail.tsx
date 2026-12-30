@@ -67,7 +67,7 @@ export function DesktopNavRail({ userName, towerFlat, approvalStatus }: DesktopN
       <div className="mt-3 space-y-2 border-t border-border/70 pt-3">
         <Link
           href="/dashboard/profile"
-          className="inline-flex w-full items-center justify-center rounded-full border border-border bg-white px-3 py-2 text-sm font-medium text-foreground transition hover:bg-accent"
+          className="inline-flex w-full items-center justify-center rounded-xl border border-border bg-white px-3 py-2 text-sm font-bold text-foreground transition hover:bg-accent"
         >
           Profile Settings
         </Link>

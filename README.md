@@ -27,6 +27,10 @@ Mobile-first carpool platform for Panchsheel Greens 2 with:
 - Contact-us submission
 - Admin portal: approvals, UMS, add-admin invites, contact inbox, content management
 
+## Local sample
+
+Open `/demo` after starting the web app to search fictional rides, request a sample seat, and revoke the request. The sample does not contact the database or send messages. Resident accounts, approvals, and booking actions on the live site retain their standard authentication flow.
+
 ## Project Structure
 - `/apps/web/src/app/(public)` login/onboarding/approval pages
 - `/apps/web/src/app/(app)/dashboard` user app routes
@@ -88,7 +92,7 @@ Mobile-first carpool platform for Panchsheel Greens 2 with:
 
 ## Required Environment Variables (Web)
 - `DATABASE_URL`
-- `AUTH_SECRET`
+- `AUTH_SECRET` (at least 32 characters in production)
 - `RESEND_API_KEY`
 - `EMAIL_FROM`
 - `GOOGLE_CLIENT_ID`

@@ -134,12 +134,7 @@ export function LoginForm({
         strategy="afterInteractive"
         onLoad={() => setGoogleReady(true)}
       />
-      <Card
-        className={cn(
-          'overflow-hidden rounded-[1.6rem] border border-border/70 bg-white p-0 shadow-[0_20px_44px_-34px_rgba(13,30,29,0.35)]',
-          mode === 'pwa' ? 'shadow-[0_16px_38px_-30px_rgba(13,30,29,0.35)]' : ''
-        )}
-      >
+      <Card className={cn('overflow-hidden rounded-2xl border border-border bg-white p-0', '')}>
         <CardContent
           className={cn('grid p-0 md:grid-cols-2', mode === 'pwa' ? 'md:grid-cols-1' : '')}
         >
@@ -276,21 +271,17 @@ export function LoginForm({
               mode === 'pwa' ? 'md:hidden' : ''
             )}
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-[#0d5a3a] via-[#1a7a57] to-[#9bc0b1]" />
             <Image
-              src="/branding/hero-cars.svg"
-              alt="Residents sharing car pool routes"
+              src="/branding/pwa-carousel/pg2-aerial.jpg"
+              alt="The Panchsheel Greens 2 towers from above"
               fill
-              className="object-cover mix-blend-screen opacity-75"
+              className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/45 to-transparent" />
             {/* Opaque enough that the white copy stays readable whatever the
                 photograph behind it does. */}
-            <div className="absolute bottom-5 left-5 right-5 rounded-2xl border border-white/35 bg-slate-950/60 p-4 backdrop-blur">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-white/80">
-                Resident-first commute
-              </p>
-              <p className="mt-2 text-sm font-medium text-white/95">
+            <div className="absolute bottom-5 left-5 right-5 road-sign p-5">
+              <p className="text-xl font-bold leading-tight text-white">Resident-first commute</p>
+              <p className="mt-1 text-sm text-white/90">
                 Safer rides, fair cost sharing, and cleaner daily travel for PG2.
               </p>
             </div>

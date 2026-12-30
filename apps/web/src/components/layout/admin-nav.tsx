@@ -39,8 +39,10 @@ export function AdminNav() {
               key={item.href}
               href={item.href}
               className={cn(
-                'inline-flex items-center gap-2 rounded-full border border-transparent px-3 py-2 text-sm font-medium text-muted-foreground transition',
-                active ? 'bg-primary/12 text-primary' : 'hover:bg-accent hover:text-foreground'
+                'inline-flex items-center gap-2 rounded-lg border border-transparent px-3 py-2 text-sm font-semibold text-muted-foreground transition',
+                active
+                  ? 'bg-primary text-primary-foreground'
+                  : 'hover:bg-accent hover:text-foreground'
               )}
             >
               <Icon className="h-4 w-4" />
