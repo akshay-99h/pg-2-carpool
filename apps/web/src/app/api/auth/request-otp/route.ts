@@ -2,7 +2,6 @@ import { emailOtpRequestSchema } from '@/lib/schemas';
 import { NextResponse } from 'next/server';
 
 import { createOtp, sendOtpEmail } from '@/lib/auth/otp';
-import { OTP_MAX_PER_HOUR } from '@/lib/constants';
 import { db } from '@/lib/db';
 
 export async function POST(request: Request) {
@@ -16,39 +15,13 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Invalid email' }, { status: 400 });
     }
 
-    const recentCount = await db.otpToken.count({
-      where: {
-        email: parsed.data.email.toLowerCase(),
-        createdAt: {
-          gt: new Date(Date.now() - 60 * 1000),
-        },
-      },
-    });
-
-    if (recentCount >= 3) {
-      return NextResponse.json(
-        { error: 'Too many OTP attempts. Try again in a minute.' },
-        { status: 429 }
-      );
-    }
-
-    const hourCount = await db.otpToken.count({
-      where: {
-        email: parsed.data.email.toLowerCase(),
-        createdAt: {
-          gt: new Date(Date.now() - 60 * 60 * 1000),
-        },
-      },
-    });
-
-    if (hourCount >= OTP_MAX_PER_HOUR) {
-      return NextResponse.json(
-        { error: 'Too many OTP requests. Try again in an hour.' },
-        { status: 429 }
-      );
-    }
-
     const created = await createOtp(parsed.data.email);
+    if (!created) {
+      return NextResponse.json(
+        { error: 'Too many OTP requests. Wait a while and try again.' },
+        { status: 429 }
+      );
+    }
     tokenId = created.tokenId;
     const delivery = await sendOtpEmail(parsed.data.email, created.otp);
     console.info('otp delivery queued', {
