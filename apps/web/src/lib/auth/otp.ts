@@ -1,7 +1,14 @@
+import { randomInt } from 'node:crypto';
+
 import bcrypt from 'bcryptjs';
 import { Resend } from 'resend';
 
-import { OTP_MAX_ATTEMPTS, OTP_TTL_MINUTES } from '@/lib/constants';
+import {
+  OTP_MAX_ATTEMPTS,
+  OTP_MAX_PER_HOUR,
+  OTP_MAX_PER_MINUTE,
+  OTP_TTL_MINUTES,
+} from '@/lib/constants';
 import { db } from '@/lib/db';
 import { env } from '@/lib/env';
 
@@ -110,18 +117,29 @@ function buildOtpEmailHtml({ email, otp }: { email: string; otp: string }) {
 }
 
 export async function createOtp(email: string) {
-  const otp = `${Math.floor(100000 + Math.random() * 900000)}`;
+  const otp = String(randomInt(100000, 1000000));
   const otpHash = await bcrypt.hash(otp, 10);
 
   const expiresAt = new Date(Date.now() + OTP_TTL_MINUTES * 60 * 1000);
 
-  const token = await db.otpToken.create({
-    data: {
-      email: email.toLowerCase(),
-      otpHash,
-      expiresAt,
-    },
+  const address = email.toLowerCase();
+
+  const token = await db.$transaction(async (tx) => {
+    // One request at a time for each address, so requests sent together cannot pass the limits.
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${address}))`;
+    const sentSince = (minutes: number) =>
+      tx.otpToken.count({
+        where: { email: address, createdAt: { gt: new Date(Date.now() - minutes * 60 * 1000) } },
+      });
+    if ((await sentSince(1)) >= OTP_MAX_PER_MINUTE || (await sentSince(60)) >= OTP_MAX_PER_HOUR) {
+      return null;
+    }
+    return tx.otpToken.create({ data: { email: address, otpHash, expiresAt } });
   });
+
+  if (!token) {
+    return null;
+  }
 
   return { otp, tokenId: token.id };
 }
@@ -181,23 +199,23 @@ export async function verifyOtp(email: string, otp: string) {
     return false;
   }
 
-  if (token.attempts >= OTP_MAX_ATTEMPTS) {
+  // Count the attempt before checking the code, so guesses sent at the same time
+  // cannot get past the limit.
+  const attempt = await db.otpToken.updateMany({
+    where: { id: token.id, usedAt: null, attempts: { lt: OTP_MAX_ATTEMPTS } },
+    data: { attempts: { increment: 1 } },
+  });
+  if (attempt.count === 0) {
     return false;
   }
 
-  const matches = await bcrypt.compare(otp, token.otpHash);
-  if (!matches) {
-    await db.otpToken.update({
-      where: { id: token.id },
-      data: { attempts: token.attempts + 1 },
-    });
+  if (!(await bcrypt.compare(otp, token.otpHash))) {
     return false;
   }
 
-  await db.otpToken.update({
-    where: { id: token.id },
+  const used = await db.otpToken.updateMany({
+    where: { id: token.id, usedAt: null },
     data: { usedAt: new Date() },
   });
-
-  return true;
+  return used.count === 1;
 }

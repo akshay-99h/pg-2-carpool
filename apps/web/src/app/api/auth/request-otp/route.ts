@@ -15,23 +15,13 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Invalid email' }, { status: 400 });
     }
 
-    const recentCount = await db.otpToken.count({
-      where: {
-        email: parsed.data.email.toLowerCase(),
-        createdAt: {
-          gt: new Date(Date.now() - 60 * 1000),
-        },
-      },
-    });
-
-    if (recentCount >= 3) {
+    const created = await createOtp(parsed.data.email);
+    if (!created) {
       return NextResponse.json(
-        { error: 'Too many OTP attempts. Try again in a minute.' },
+        { error: 'Too many OTP requests. Wait a while and try again.' },
         { status: 429 }
       );
     }
-
-    const created = await createOtp(parsed.data.email);
     tokenId = created.tokenId;
     const delivery = await sendOtpEmail(parsed.data.email, created.otp);
     console.info('otp delivery queued', {
