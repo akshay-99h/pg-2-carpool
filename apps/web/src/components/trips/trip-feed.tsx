@@ -117,9 +117,30 @@ const weekdays = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
 function sampleTrips(requested: readonly string[]): Trip[] {
   const routes = [
-    { toLocation: 'Noida Sector 62', route: 'Gaur City → Fortis Hospital', hour: 8, minute: 10, seatsAvailable: 3, seatsBooked: 1 },
-    { toLocation: 'Botanical Garden Metro', route: 'Noida Extension → Sector 37', hour: 9, minute: 5, seatsAvailable: 2, seatsBooked: 0 },
-    { toLocation: 'Noida Sector 18', route: 'Noida Link Road → Atta Market', hour: 10, minute: 0, seatsAvailable: 2, seatsBooked: 2 },
+    {
+      toLocation: 'Noida Sector 62',
+      route: 'Gaur City → Fortis Hospital',
+      hour: 8,
+      minute: 10,
+      seatsAvailable: 3,
+      seatsBooked: 1,
+    },
+    {
+      toLocation: 'Botanical Garden Metro',
+      route: 'Noida Extension → Sector 37',
+      hour: 9,
+      minute: 5,
+      seatsAvailable: 2,
+      seatsBooked: 0,
+    },
+    {
+      toLocation: 'Noida Sector 18',
+      route: 'Noida Link Road → Atta Market',
+      hour: 10,
+      minute: 0,
+      seatsAvailable: 2,
+      seatsBooked: 2,
+    },
   ];
 
   return routes.map(({ hour, minute, ...route }, index) => {
@@ -133,7 +154,10 @@ function sampleTrips(requested: readonly string[]): Trip[] {
       repeatDays: ['MON', 'TUE', 'WED', 'THU', 'FRI'],
       fromLocation: 'Panchsheel Greens 2',
       departAt: departAt.toISOString(),
-      driver: { id: `sample-driver-${index + 1}`, profile: { name: `Sample driver ${index + 1}`, towerFlat: 'PG2 demo' } },
+      driver: {
+        id: `sample-driver-${index + 1}`,
+        profile: { name: `Sample driver ${index + 1}`, towerFlat: 'PG2 demo' },
+      },
       requests: requested.includes(id) ? [{ id, status: 'PENDING' }] : [],
     };
   });
@@ -179,11 +203,18 @@ export function TripFeed({
           const pickup = fromLocation.trim().toLowerCase();
           const matching = sampleTrips(demoRequests).filter((trip) => {
             const departure = new Date(trip.departAt);
-            const selectedDay = travelDate ? weekdays[new Date(`${travelDate}T12:00:00`).getDay()] : undefined;
-            return [trip.toLocation, trip.route, trip.fromLocation].some((value) => value.toLowerCase().includes(search))
-              && trip.fromLocation.toLowerCase().includes(pickup)
-              && (!travelDate || (selectedDay !== undefined && trip.repeatDays.includes(selectedDay)))
-              && (!travelTime || toTimeInputValue(departure) >= travelTime);
+            const selectedDay = travelDate
+              ? weekdays[new Date(`${travelDate}T12:00:00`).getDay()]
+              : undefined;
+            return (
+              [trip.toLocation, trip.route, trip.fromLocation].some((value) =>
+                value.toLowerCase().includes(search)
+              ) &&
+              trip.fromLocation.toLowerCase().includes(pickup) &&
+              (!travelDate ||
+                (selectedDay !== undefined && trip.repeatDays.includes(selectedDay))) &&
+              (!travelTime || toTimeInputValue(departure) >= travelTime)
+            );
           });
           setTrips(matching);
           setPagination(null);
@@ -254,7 +285,7 @@ export function TripFeed({
 
   const requestSeat = async (tripId: string) => {
     if (demo) {
-      setDemoRequests((current) => current.includes(tripId) ? current : [...current, tripId]);
+      setDemoRequests((current) => (current.includes(tripId) ? current : [...current, tripId]));
       return;
     }
     setLoading(true);
@@ -532,7 +563,7 @@ export function TripFeed({
               <button
                 key={destination}
                 type="button"
-                className="surface-inset shrink-0 whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium text-foreground transition hover:border-primary/30 hover:bg-white"
+                className="surface-card shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold text-foreground transition hover:border-primary/30 hover:bg-white"
                 onClick={() => {
                   setQuery(destination);
                   setPage(1);
@@ -588,34 +619,34 @@ export function TripFeed({
                         ? `${seatsLeft} seat${seatsLeft === 1 ? '' : 's'} left`
                         : 'Full'}
                     </Badge>
-                    <span className="text-xs font-medium text-muted-foreground">
+                    <span className="text-sm font-bold text-foreground">
                       {trip.tripType === 'ONE_TIME'
                         ? formatDateTime(trip.departAt)
-                        : `${repeatLabel} · ${new Date(trip.departAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}`}
+                        : `${repeatLabel}, ${new Date(trip.departAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}`}
                     </span>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    {trip.driver.profile?.name ?? 'Resident'} ·{' '}
+                    {trip.driver.profile?.name ?? 'Resident'},{' '}
                     {trip.driver.profile?.towerFlat ?? 'PG2'}
                   </p>
                 </div>
 
-                <div className="surface-inset rounded-2xl p-3">
-                  <div className="relative space-y-4 pl-5">
-                    <span className="absolute bottom-2 left-[0.45rem] top-2 w-px bg-border" />
+                <div className="road-sign p-4">
+                  <div className="relative space-y-3 pl-5">
+                    <span className="absolute bottom-2 left-[0.45rem] top-2 w-0.5 bg-white/45" />
                     <div className="relative">
-                      <span className="absolute -left-[1.05rem] top-1.5 h-2.5 w-2.5 rounded-full bg-primary" />
-                      <p className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-                        From
+                      <span className="absolute -left-[1.05rem] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-primary" />
+                      <p className="text-xs font-medium text-white/85">From</p>
+                      <p className="text-base font-semibold leading-tight text-white">
+                        {trip.fromLocation}
                       </p>
-                      <p className="text-sm font-semibold text-foreground">{trip.fromLocation}</p>
                     </div>
                     <div className="relative">
-                      <span className="absolute -left-[1.05rem] top-1.5 h-2.5 w-2.5 rounded-full bg-slate-400" />
-                      <p className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-                        To
+                      <span className="absolute -left-[1.05rem] top-1.5 h-2.5 w-2.5 rounded-full bg-[hsl(var(--lane))]" />
+                      <p className="text-xs font-medium text-white/85">To</p>
+                      <p className="text-2xl font-bold leading-tight text-white">
+                        {trip.toLocation}
                       </p>
-                      <p className="text-sm font-semibold text-foreground">{trip.toLocation}</p>
                     </div>
                   </div>
 
@@ -623,15 +654,21 @@ export function TripFeed({
                       expected", "Resident verified" and "Shared cost commute"
                       were identical on every card and cost ~130px each time. */}
                   {trip.route ? (
-                    <p className="mt-3 inline-flex items-center gap-2 rounded-xl border border-border/70 bg-white px-3 py-2 text-xs text-muted-foreground">
-                      <MapPinned className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
+                    <p className="mt-3 inline-flex items-center gap-2 rounded-lg bg-black/20 px-3 py-2 text-xs font-medium text-white">
+                      <MapPinned
+                        className="h-3.5 w-3.5 shrink-0 text-[hsl(var(--lane))]"
+                        aria-hidden
+                      />
                       {trip.route}
                     </p>
                   ) : null}
 
                   {trip.notes ? (
-                    <p className="mt-2 inline-flex items-start gap-2 text-xs text-muted-foreground">
-                      <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" aria-hidden />
+                    <p className="mt-2 flex items-start gap-2 text-xs text-white/90">
+                      <Sparkles
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[hsl(var(--lane))]"
+                        aria-hidden
+                      />
                       Note: {trip.notes}
                     </p>
                   ) : null}
@@ -886,7 +923,11 @@ export function TripFeed({
                         onClick={() => revokeBooking(request.id)}
                         disabled={revokingRequestId === request.id}
                       >
-                        {revokingRequestId === request.id ? 'Revoking...' : demo ? 'Revoke request' : 'Revoke booking'}
+                        {revokingRequestId === request.id
+                          ? 'Revoking...'
+                          : demo
+                            ? 'Revoke request'
+                            : 'Revoke booking'}
                       </Button>
                     </>
                   ) : (
@@ -895,7 +936,11 @@ export function TripFeed({
                       disabled={seatsLeft <= 0}
                       className="flex-1"
                     >
-                      {seatsLeft <= 0 ? 'No seats left' : demo ? 'Request sample seat' : 'Book this ride'}
+                      {seatsLeft <= 0
+                        ? 'No seats left'
+                        : demo
+                          ? 'Request sample seat'
+                          : 'Book this ride'}
                     </Button>
                   )}
 

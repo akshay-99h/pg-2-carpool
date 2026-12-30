@@ -5,14 +5,14 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent text-sm font-semibold tracking-[0.01em] transition-[transform,color,background-color,border-color,box-shadow] duration-150 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-transparent text-sm font-bold transition-[transform,color,background-color,border-color,box-shadow] duration-150 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2',
   {
     variants: {
       variant: {
-        default:
-          'bg-primary text-primary-foreground shadow-[0_14px_24px_-18px_rgba(10,91,55,0.75)] hover:bg-primary/92',
+        default: 'bg-primary text-primary-foreground hover:bg-primary/92',
         secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/92',
-        outline: 'border border-border bg-white text-foreground hover:border-primary/35 hover:bg-primary/5',
+        outline:
+          'border border-border bg-white text-foreground hover:border-primary/35 hover:bg-primary/5',
         ghost: 'text-foreground/80 hover:bg-accent hover:text-accent-foreground',
         destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
       },

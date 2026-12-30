@@ -1,5 +1,6 @@
 import { Analytics } from '@vercel/analytics/next';
 import type { Metadata, Viewport } from 'next';
+import { Overpass } from 'next/font/google';
 import Script from 'next/script';
 import type { ReactNode } from 'react';
 
@@ -11,7 +12,11 @@ import { PUBLIC_SITE_URL } from '@/lib/constants';
 
 import './globals.css';
 
-const siteDescription = "Find shared commutes from Panchsheel Greens 2. Approved residents can post rides, request seats, and check local route charges.";
+// Overpass is drawn from the lettering on highway direction boards.
+const overpass = Overpass({ subsets: ['latin'], display: 'swap', variable: '--font-overpass' });
+
+const siteDescription =
+  'Find shared commutes from Panchsheel Greens 2. Approved residents can post rides, request seats, and check local route charges.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(PUBLIC_SITE_URL),
@@ -22,7 +27,12 @@ export const metadata: Metadata = {
     siteName: 'Car Pool PG2',
     url: '/',
     type: 'website',
-    images: [{ url: '/branding/pwa-carousel/pg2-aerial.jpg', alt: 'Panchsheel Greens 2 residential towers' }],
+    images: [
+      {
+        url: '/branding/pwa-carousel/pg2-aerial.jpg',
+        alt: 'Panchsheel Greens 2 residential towers',
+      },
+    ],
   },
   twitter: { card: 'summary_large_image' },
   title: {
@@ -57,15 +67,13 @@ export const viewport: Viewport = {
   // Single theme colour: the app is light-only today (see `color-scheme` in
   // globals.css). Declaring a dark variant here would promise a dark theme the
   // stylesheet does not implement.
-  themeColor: '#206f4a',
+  themeColor: '#0c5f3d',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className="bg-background font-body text-foreground antialiased"
-      >
+    <html lang="en" className={overpass.variable} suppressHydrationWarning>
+      <body className="bg-background font-body text-foreground antialiased">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
@@ -74,7 +82,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <QueryProvider>{children}</QueryProvider>
         <ToastProvider />
-        {process.env.VERCEL_ENV === "production" && <Analytics />}
+        {process.env.VERCEL_ENV === 'production' && <Analytics />}
         <OfflineIndicator />
         <PwaUpdateBanner />
         <Script id="sw-register" strategy="afterInteractive">
